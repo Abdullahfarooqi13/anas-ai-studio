@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANAS AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091225;color:white;font-family:Arial,sans-serif}
+header{padding:25px;background:#101e38;border-bottom:1px solid #294366}
+h1{color:#65b9ff;margin:0}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:#142440;border:1px solid #294366;border-radius:15px;padding:20px;margin:18px 0}
+input,textarea,select{width:100%;padding:13px;margin:9px 0;border-radius:8px;border:1px solid #456080;background:#091225;color:white}
+button{background:#1689e8;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px;cursor:pointer}
+textarea{min-height:140px}
+#preview{max-width:100%;max-height:250px;display:none;margin-top:12px;border-radius:12px}
+small{color:#b9c9df}
+</style>
+</head>
+<body>
+<header>
+<h1>ANAS AI STUDIO</h1>
+<p>Your Personal AI Video Production Studio</p>
+</header>
+<main>
+<div class="card">
+<h2>🎬 ویڈیو اسکرپٹ رائٹر</h2>
+<input id="topic" placeholder="ویڈیو کا موضوع لکھیں">
+<select id="tone">
+<option>پروفیشنل</option>
+<option>اسلامی</option>
+<option>خبری</option>
+<option>تعلیمی</option>
+</select>
+<button onclick="makeScript()">اسکرپٹ تیار کریں</button>
+<textarea id="script" placeholder="آپ کا اسکرپٹ یہاں آئے گا"></textarea>
+</div>
+<div class="card">
+<h2>🎙️ وائس اوور</h2>
+<textarea id="voiceText" placeholder="اردو متن یہاں لکھیں"></textarea>
+<button onclick="speak()">آواز سنیں</button>
+</div>
+<div class="card">
+<h2>👤 اپنا AI پریزنٹر</h2>
+<p>اپنی تصویر منتخب کریں:</p>
+<input type="file" accept="image/*" onchange="photo(event)">
+<img id="preview">
+<small>یہ تصویر کا پری ویو ہے۔ حقیقی بولتا ہوا AI اوتار بنانے کے لیے AI سروس منسلک کرنا باقی ہے۔</small>
+</div>
+<div class="card">
+<h2>📹 ویڈیو پروڈکشن</h2>
+<p>ویڈیو کا فارمیٹ منتخب کریں:</p>
+<select>
+<option>YouTube 16:9</option>
+<option>Shorts 9:16</option>
+<option>Facebook 1:1</option>
+</select>
+<p><small>ویڈیو جنریشن اور MP4 ایکسپورٹ کی سہولت اگلے مرحلے میں منسلک ہوگی۔</small></p>
+</div>
+</main>
+<script>
+function makeScript(){
+let t=document.getElementById('topic').value;
+let tone=document.getElementById('tone').value;
+if(!t){alert('موضوع لکھیں');return;}
+document.getElementById('script').value=
+'السلام علیکم ناظرین!\\n\\nآج کی ویڈیو کا موضوع ہے: '+t+
+'۔\\n\\nاس اہم موضوع پر ہم آپ کو مفید معلومات فراہم کریں گے۔\\n\\n'+
+'یہ ایک '+tone+' انداز کا ابتدائی مسودہ ہے۔ مزید تفصیل شامل کرکے اسے مکمل کریں۔\\n\\nاللہ حافظ!';
+}
+function speak(){
+let text=document.getElementById('voiceText').value;
+if(!text){alert('متن لکھیں');return;}
+let u=new SpeechSynthesisUtterance(text);
+u.lang='ur-PK';
+speechSynthesis.speak(u);
+}
+function photo(e){
+let f=e.target.files[0];
+if(f){let img=document.getElementById('preview');
+img.src=URL.createObjectURL(f);img.style.display='block';}
+}
+</script>
+</body>
+</html>
